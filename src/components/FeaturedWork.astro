@@ -16,7 +16,7 @@ const first = projects[0];
 <aside class="note"><p>{first.label}</p><div class="tools">{first.tools}</div><a href={first.url}>Explore project ↗</a></aside></div>
 <div class="description"><h2>{first.title}</h2><p>{first.summary}</p><a class="all-projects-stamp" href="/projects/"><svg viewBox="0 0 160 64" aria-hidden="true"><polygon points="0,3 8,0 16,3 24,0 32,3 40,0 48,3 56,0 64,3 72,0 80,3 88,0 96,3 104,0 112,3 120,0 128,3 136,0 144,3 152,0 160,3 160,8 157,16 160,24 157,32 160,40 157,48 160,56 157,64 152,64 144,61 136,64 128,61 120,64 112,61 104,64 96,61 88,64 80,61 72,64 64,61 56,64 48,61 40,64 32,61 24,64 16,61 8,64 0,61 0,56 3,48 0,40 3,32 0,24 3,16 0,8"/><rect x="10" y="10" width="140" height="44"/></svg><span>All projects ↗</span></a><div class="steps" aria-hidden="true">{projects.map((_,i)=><span class:list={{active:i===0}} />)}</div></div>
 </div></div></div>
-<footer class="ending"><a href="/projects/">Explore the complete collection ↗</a></footer>
+
 <dialog class="art-dialog" id="torn-art-dialog" aria-labelledby="torn-dialog-title"><div class="dialog-bar"><h3 id="torn-dialog-title"></h3><button class="dialog-close" type="button">Close preview</button></div><img class="dialog-art" alt="" /><a class="dialog-link">Explore project ↗</a></dialog>
 <script type="application/json" id="torn-project-data" set:html={JSON.stringify(projects).replace(/</g, '\u003c')} />
 </section>

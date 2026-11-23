@@ -109,8 +109,10 @@ show(0);
 
 const dialog = root.querySelector("dialog");
 let previousOverflow = "";
-root.querySelector(".art-preview").addEventListener("click", () => {
-  const project = projects[active];
+function openArtwork(index) {
+  if (dialog.open) return;
+  const project = projects[index];
+  if (!project) return;
   dialog.querySelector("h3").textContent = project.title;
   dialog.querySelector("img").src = project.image;
   dialog.querySelector("img").alt = project.alt;
@@ -118,7 +120,9 @@ root.querySelector(".art-preview").addEventListener("click", () => {
   previousOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
   dialog.showModal();
-});
+}
+root.querySelector(".art-preview").addEventListener("click", () => openArtwork(active));
+document.addEventListener("project-preview", event => openArtwork(event.detail.index));
 dialog.querySelector("button").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target !== dialog) return;
