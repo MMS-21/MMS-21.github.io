@@ -7,6 +7,7 @@ if (collection && trigger) {
   let drag = null;
   let suppressClick = false;
   const grip = collection.querySelector('.collection-grip');
+  const content = collection.querySelector('.collection-content');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   async function returnToWorkbench() {
@@ -29,7 +30,7 @@ if (collection && trigger) {
     previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     collection.showModal();
-    collection.scrollTop = 0;
+    content.scrollTop = 0;
     trigger.setAttribute('aria-expanded', 'true');
   });
 
@@ -55,8 +56,10 @@ if (collection && trigger) {
     drag = null;
     if (offset >= 75) void returnToWorkbench();
     else collection.style.transform = '';
+    setTimeout(() => { suppressClick = false; }, 0);
   });
   grip.addEventListener('pointercancel', () => {
+    suppressClick = false;
     drag = null;
     collection.style.transform = '';
   });
