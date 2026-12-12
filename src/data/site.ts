@@ -46,6 +46,22 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'dsh-extensions',
+    name: 'DSH Extensions',
+    tagline: 'Interactive dashboards, inline diagrams, and a shared whiteboard for DSH Desktop.',
+    problem: 'When an assistant returns a diagram as code, you have to move it into another tool to see the flow. How can you inspect the diagram and keep working in the same conversation?',
+    approach: [
+      'Render Mermaid diagrams directly inside chat messages.',
+      'Use OpenUI to turn structured responses into dashboards and status bars.',
+      'Connect a whiteboard to the active session so users and agents can work on the same canvas.',
+      'Check installed extension compatibility before staging Render UI updates.',
+    ],
+    result: 'A DSH user can read a diagram in chat, inspect a dashboard, or sketch the next step on a shared board. Each extension lives in its own package with setup instructions in the repository.',
+    stack: ['TypeScript', 'JavaScript', 'OpenUI', 'Mermaid', 'MCP'],
+    repo: 'https://github.com/MMS-21/dsh-extensions',
+    featured: true,
+  },
+  {
     slug: 'hr-attrition-analysis',
     name: 'Employee Attrition Analysis',
     tagline: 'Exploring employee attrition across roles, overtime, and experience, and turning the findings into a practical retention briefing.',

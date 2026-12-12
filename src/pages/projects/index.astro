@@ -7,6 +7,7 @@ const dashboardProjects=DASHBOARDS.map(p=>({slug:p.slug,repo:dashboardRepository
 const projectIndex=[featured,...PROJECTS.filter(p=>p.slug!==featured.slug),...dashboardProjects];
 const descriptions:Record<string,{title:string;kind:string;body:string;output:string}>={
  'hr-attrition-analysis':{title:'Where should HR focus its retention efforts?',kind:'HR analytics · Case study',body:'Exploring employee attrition across roles, overtime, and experience, and turning the findings into a practical retention briefing.',output:'Power BI · DAX · SQL · Python'},
+ 'dsh-extensions':{title:'DSH Extensions',kind:'Desktop tooling',body:'Interactive dashboards, inline diagrams, and a shared whiteboard for DSH Desktop.',output:'TypeScript · OpenUI · MCP'},
  'analytics-agent':{title:'From a dataset to a report you can inspect',kind:'AI tooling',body:'An analytics assistant that works through tools and checks its report before writing it.',output:'Python tool loop · Charts · Report validation'},
  'ai-tell':{title:'A closer look at document authorship',kind:'Desktop application',body:'A desktop tool that brings document metadata and writing signals together for closer inspection.',output:'Document analysis · Authorship signals · Desktop interface'},
  'ab-test':{title:'Is the difference worth trusting?',kind:'Statistical analysis',body:'An A/B testing project that makes hypotheses, confidence intervals, and statistical comparisons explicit.',output:'Hypothesis testing · Confidence intervals'},

@@ -1,7 +1,7 @@
 ---
 import { projectPapers } from '../data/project-papers';
-const labels = ['Customer intelligence','Employee retention','A/B testing','SQL analysis','CO₂ emissions','Analytics agent','Document authorship','Dashboards'];
-const colors = ['#d7dfd1','#e3d5c0','#d1dee1','#e1d2c8','#d7dfcd','#d3dce1','#e4dac6','#d9d2de'];
+const labels = ['Customer intelligence','Employee retention','A/B testing','SQL analysis','CO₂ emissions','Analytics agent','Document authorship','Dashboards','DSH Extensions'];
+const colors = ['#d7dfd1','#e3d5c0','#d1dee1','#e1d2c8','#d7dfcd','#d3dce1','#e4dac6','#d9d2de','#bed2ce'];
 const projects = projectPapers.map((project, i) => ({...project, label: labels[i], paper: colors[i]}));
 const first = projects[0];
 ---
@@ -28,7 +28,7 @@ const first = projects[0];
 *{box-sizing:border-box}.torn-work{position:relative;color:#302d28;font:15px/1.65 Manrope,system-ui,sans-serif;}
 
 a{color:inherit;text-underline-offset:5px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #426b7d;outline-offset:6px}
-.sequence{height:590vh}.sticky{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding:65px clamp(24px,5vw,80px) 90px}.layout{width:100%;max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(190px,1fr) minmax(260px,1.18fr) minmax(230px,.9fr);gap:clamp(34px,5vw,78px);align-items:center}
+.sequence{height:660vh}.sticky{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding:65px clamp(24px,5vw,80px) 90px}.layout{width:100%;max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(190px,1fr) minmax(260px,1.18fr) minmax(230px,.9fr);gap:clamp(34px,5vw,78px);align-items:center}
 .project-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}.project-list button{display:block;border:0;background:none;padding:3px 0;color:#8a8275;text-align:left;font:400 clamp(21px,2.1vw,29px)/1.12 ProjectSerif,Georgia,serif;transition:color .35s,translate .35s}.project-list button[aria-current=true]{color:#302d28;translate:8px 0}.project-list button:hover{color:#302d28}
 .collage{position:relative;aspect-ratio:4/5;width:100%;max-width:370px;margin:auto;filter:drop-shadow(4px 12px 14px #44352513)}.backing{position:absolute;inset:18% -10% -5% 8%;background:#d7dfd1;transform:rotate(3deg);transition:background .6s}.sheet{position:absolute;inset:0;background:#f9f6ec;overflow:hidden;display:grid;align-items:center;padding:22px 9px 32px;}.sheet img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;}.sheet.reveal{animation:paperReveal .8s cubic-bezier(.42,0,0,1)}
 .note{position:absolute;z-index:2;bottom:-48px;left:-10%;right:7%;padding:19px 22px 20px;background:#fffdf6;box-shadow:1px 5px 12px #372f2012;transform:rotate(-2deg);border:1px solid #c6baa335}.note p{margin:0;font:22px/1.15 ProjectSerif,Georgia,serif}.note .tools{font:12px/1.6 system-ui,sans-serif;margin:10px 0 15px;color:#655f52}.note a{font-size:12px}.description h2{font:400 clamp(27px,2.6vw,36px)/1.14 ProjectSerif,Georgia,serif;margin:0 0 20px;letter-spacing:-.015em}.description p{margin:0;color:#625b50;font-size:14px;line-height:1.8}.description.arrive{animation:copyReveal .6s ease}.steps{display:flex;gap:5px;margin-top:25px}.steps span{height:2px;flex:1;background:#d5ccbc}.steps .active{background:#6b7660}.mobile-select{display:none}.ending{padding:40px 24px 75px;text-align:center}.ending a{font:30px ProjectSerif,serif}.ending p{color:#746b5c;font-size:13px}

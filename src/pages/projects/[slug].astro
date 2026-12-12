@@ -30,7 +30,7 @@ const storySections = isEcommerce ? [
   { id: 'result', label: 'Result' },
 ];
 const sections = [...storySections,
-  { id: 'interactive-lab', label: 'Interactive supporting materials' },
+  ...(project?.slug === 'dsh-extensions' ? [] : [{ id: 'interactive-lab', label: 'Interactive supporting materials' }]),
   { id: 'source', label: 'Source' },
 ];
 ---
@@ -141,7 +141,7 @@ const sections = [...storySections,
         </section>
       )}
 
-      <ProjectLab project={project} embedded />
+      {project.slug !== 'dsh-extensions' && <ProjectLab project={project} embedded />}
 
       <h2 id="source">Source</h2>
       <p>
