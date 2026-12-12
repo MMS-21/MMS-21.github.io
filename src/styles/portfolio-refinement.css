@@ -63,11 +63,14 @@ body:has(.scroll-artwork) .tumble-summary{max-width:60ch;margin:16px auto 8px;te
 body:has(.scroll-artwork) .navigation-toggle{transition:translate .45s var(--portfolio-ease)}
 body:has(.scroll-artwork) .navigation-toggle:hover{translate:4px 0}
 @media(max-width:700px){
- /* Reserve the rail's margin for the small companion, clear of timeline copy. */
- body:has(.scroll-artwork) #about .timeline-track{padding-left:48px}
- body:has(.scroll-artwork) #about .milestone:not(.highlight) .milestone-dot{left:-65px}
- body:has(.scroll-artwork) #about .milestone.highlight .milestone-dot{left:-83px}
- body:has(.scroll-artwork) #about .milestone .floral-accent{left:-70px}
+ body:has(.scroll-artwork) #about .timeline-track{padding-left:44px;display:grid;gap:32px}
+ body:has(.scroll-artwork) #about .milestone{margin:0;padding:0;border:0;width:auto;min-width:0}
+ body:has(.scroll-artwork) #about .milestone .milestone-dot{left:-62px;top:-12px}
+ body:has(.scroll-artwork) #about .milestone-dot::after{left:50%;top:50%;translate:-50% -50%}
+ body:has(.scroll-artwork) #about .milestone .floral-accent{display:none}
+ body:has(.scroll-artwork) #about .milestone-date{font-size:14px;line-height:21px;color:#795a2c}
+ body:has(.scroll-artwork) #about .timeline-track .milestone.highlight h3{font-size:20px;color:#40382e}
+ body:has(.scroll-artwork) #about .milestone-proof{min-height:44px;margin-top:0}
  body:has(.scroll-artwork) .lulu-stage{width:48px;height:52px}
  body:has(.scroll-artwork) .lulu .companion-trigger{left:0!important;top:-28px;width:28px;height:28px;padding:4px}
 }
