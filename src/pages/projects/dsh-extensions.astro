@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+const repo = 'https://github.com/MMS-21/dsh-extensions';
+type Plugin = [string, string, string, string?, string?, string?];
+const groups: [string, Plugin[]][] = [
+  ['Data and diagrams', [
+    ['Render UI','render-ui','Display interactive dashboards, status bars and saved artifacts in chat.'],
+    ['Inline Mermaid','inline-mermaid','Render Mermaid code blocks as diagrams in a conversation.','build-and-install'],
+    ['Whiteboard','whiteboard','Sketch and share a canvas with an agent in the current session.'],
+    ['Sina','sina','Explore datasets with an analytics preset inside DSH chat.','','Installer script','install-native-desktop.ps1'],
+    ['Power BI task tools','powerbi-live-designer','Create and revise Power BI report drafts through chat.','','Installer script','install-desktop.ps1'],
+  ]],
+  ['Chat and appearance', [
+    ['Agent State Light','agent-state-light','See agent activity in a small light beside the message box.','installation'],
+    ['Streaming Text','streaming-text','Follow thinking and answer text as it arrives.','build-and-verify'],
+    ['Shell Theme','shell-theme','Change the typography and spacing of the sidebar.'],
+    ['Shell Background','shell-background','Customize the background of the DSH workspace.','','Configuration','cordis.patch.yml'],
+    ['Session Delete','session-delete','Permanently remove a stored session from its menu.','installation-and-removal'],
+  ]],
+  ['Agents and settings', [
+    ['Dreamer','dreamer','Keep a private reflection journal and bring recent context into a fresh chat.','install-and-test'],
+    ['Agent Desktop','agent-desktop','Connect desktop tools to DSH through an MCP profile.'],
+    ['Request Budget','request-budget','Check request size before sending and recover from oversized requests.','install'],
+    ['Update Manager','update-manager','Check installed extensions for compatibility and stage Render UI updates.'],
+    ['Codex OAuth Safe','dsh-codex-oauth-safe','Connect a Codex account and see subscription usage in the sidebar.','install'],
+  ]],
+  ['Developer tools', [
+    ['Codex OAuth Safe Kit','dsh-codex-oauth-safe-kit','Test the OAuth source overlay in a disposable DSH profile.','install-into-a-disposable-dsh-profile'],
+  ]],
+];
+---
+<Base title="DSH Extensions" description="Browse plugins and installation guides for DeepSeek Harness.">
+  <div class="directory">
+    <a href="/projects/">← Projects</a>
+    <h1>DSH Extensions</h1>
+    <p>Plugins for DeepSeek Harness. Choose a plugin to open its setup instructions on GitHub. Desktop installers target Windows.</p>
+    <a href={repo}>View repository ↗</a>
+    {groups.map(([title,items])=><section>
+      <h2>{title}</h2>
+      {items.map(([name,slug,description,anchor,label,file])=><article>
+        <div><h3><a href={repo+'/tree/main/packages/'+slug}>{name}</a></h3><p>{description}</p></div>
+        <a class="install" aria-label={(label || 'Install guide')+' for '+name}
+          href={repo+'/blob/main/packages/'+slug+'/'+(file || 'README.md')+(anchor && !file ? '#'+anchor : '')}>
+          {label || 'Install guide'} ↗
+        </a>
+      </article>)}
+    </section>)}
+  </div>
+</Base>
+<style>
+  .directory{max-width:940px;margin:0 auto;padding:clamp(40px,6vw,88px) 6% 96px;color:#302d28}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0}
+  h1{font-size:clamp(38px,6vw,70px);margin-top:28px;line-height:1.12}
+  h2{font-size:clamp(26px,3vw,34px);margin:52px 0 10px}
+  h3{font-size:23px}
+  p{max-width:58ch;font:16px/1.6 Manrope,system-ui,sans-serif;margin:12px 0 18px}
+  article{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #63594240;padding:22px 0}
+  article p{font-size:15px;margin:5px 0 0;color:#514c42}
+  a{color:#405840;text-underline-offset:4px}
+  h3 a{color:inherit;text-decoration:none}
+  h3 a:hover{text-decoration:underline}
+  .install{flex:none;display:inline-flex;align-items:center;min-height:44px;font:600 14px Manrope,system-ui,sans-serif}
+  @media(max-width:620px){article{display:block;padding:18px 0 8px}}
+</style>
