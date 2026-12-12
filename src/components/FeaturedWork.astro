@@ -1,4 +1,5 @@
 ---
+import DshDemo from './DshDemo.astro';
 import { projectPapers } from '../data/project-papers';
 const labels = ['Customer intelligence','Employee retention','A/B testing','SQL analysis','CO₂ emissions','Analytics agent','Document authorship','Dashboards','DSH Extensions'];
 const colors = ['#d7dfd1','#e3d5c0','#d1dee1','#e1d2c8','#d7dfcd','#d3dce1','#e4dac6','#d9d2de','#bed2ce'];
@@ -17,7 +18,7 @@ const first = projects[0];
 <div class="description"><h2>{first.title}</h2><p>{first.summary}</p><a class="all-projects-stamp" href="/projects/"><svg viewBox="0 0 160 64" aria-hidden="true"><polygon points="0,3 8,0 16,3 24,0 32,3 40,0 48,3 56,0 64,3 72,0 80,3 88,0 96,3 104,0 112,3 120,0 128,3 136,0 144,3 152,0 160,3 160,8 157,16 160,24 157,32 160,40 157,48 160,56 157,64 152,64 144,61 136,64 128,61 120,64 112,61 104,64 96,61 88,64 80,61 72,64 64,61 56,64 48,61 40,64 32,61 24,64 16,61 8,64 0,61 0,56 3,48 0,40 3,32 0,24 3,16 0,8"/><rect x="10" y="10" width="140" height="44"/></svg><span>All projects ↗</span></a><div class="steps" aria-hidden="true">{projects.map((_,i)=><span class:list={{active:i===0}} />)}</div></div>
 </div></div></div>
 
-<dialog class="art-dialog" id="torn-art-dialog" aria-labelledby="torn-dialog-title"><div class="dialog-bar"><h3 id="torn-dialog-title"></h3><button class="dialog-close" type="button">Close preview</button></div><img class="dialog-art" alt="" /><a class="dialog-link">Explore project ↗</a></dialog>
+<dialog class="art-dialog" id="torn-art-dialog" aria-labelledby="torn-dialog-title"><div class="dialog-bar"><h3 id="torn-dialog-title"></h3><button class="dialog-close" type="button">Close preview</button></div><DshDemo /><img class="dialog-art" alt="" /><a class="dialog-link">Explore project ↗</a></dialog>
 <script type="application/json" id="torn-project-data" set:html={JSON.stringify(projects).replace(/</g, '\u003c')} />
 </section>
 <script>import '../scripts/torn-projects.js';</script>
@@ -52,7 +53,7 @@ a{color:inherit;text-underline-offset:5px}button{font:inherit;cursor:pointer}but
 .dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:18px}
 .dialog-bar h3{font:28px/1.2 ProjectSerif,Georgia,serif;margin:0}
 .dialog-close{padding:10px 14px;border:1px solid #b6aa92;background:transparent;min-height:44px;color:inherit}
-.dialog-art{display:block;width:100%;height:auto;max-height:72svh;object-fit:contain}
+.dialog-art[hidden]{display:none}.dialog-art{display:block;width:100%;height:auto;max-height:72svh;object-fit:contain}
 .dialog-link{display:inline-block;margin-top:18px;font-size:14px}
 @media(max-width:560px){.work-opening{padding:75px 24px 24px}.work-opening h2{font-size:36px}.art-dialog{padding:16px}.dialog-bar h3{font-size:24px}}
 

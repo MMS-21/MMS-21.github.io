@@ -43,7 +43,7 @@ function show(index) {
   photo.alt = project.alt;
   root
     .querySelector(".art-preview")
-    .setAttribute("aria-label", "Enlarge preview: " + project.title);
+    .setAttribute("aria-label", "Open preview: " + project.title);
   sheet.style.clipPath = torn(17 + index * 31);
   backing.style.clipPath = torn(101 + index * 13, true, false);
   backing.style.background = project.paper;
@@ -114,7 +114,10 @@ function openArtwork(index) {
   const project = projects[index];
   if (!project) return;
   dialog.querySelector("h3").textContent = project.title;
-  dialog.querySelector("img").src = project.image;
+  const interactive = project.url === "/projects/dsh-extensions/";
+  dialog.querySelector(".dsh-demo").hidden = !interactive;
+  dialog.querySelector("img").hidden = interactive;
+  if (!interactive) dialog.querySelector("img").src = project.image;
   dialog.querySelector("img").alt = project.alt;
   dialog.querySelector("a").href = project.url;
   previousOverflow = document.documentElement.style.overflow;

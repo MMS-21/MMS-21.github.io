@@ -1,0 +1,58 @@
+<figure class="dsh-demo" hidden>
+  <figcaption>Interactive example · Sample data</figcaption>
+  <h4>Where do requests get stuck?</h4>
+  <div class="controls">
+    <div role="group" aria-label="View">
+      <button type="button" aria-pressed="true">Dashboard</button>
+      <button type="button" aria-pressed="false">Diagram</button>
+    </div>
+    <select aria-label="Request channel"><option>All channels</option><option>Email</option><option>Chat</option></select>
+  </div>
+  <div class="chart">
+    {['Received','Reviewed','Resolved'].map(label=><div class="stage"><span>{label}</span><i></i><strong></strong></div>)}
+  </div>
+  <p aria-live="polite"></p>
+</figure>
+<script>
+  const demo = document.querySelector<HTMLElement>('.dsh-demo')!;
+  const channel = demo.querySelector('select')!;
+  const views = demo.querySelectorAll('button');
+  const email = [80, 60, 48];
+  const chat = [40, 36, 24];
+  const totals = email.map((n,i)=>n+chat[i]);
+  function draw() {
+    const values = [totals,email,chat][channel.selectedIndex];
+    demo.querySelectorAll<HTMLElement>('.stage').forEach((stage,i)=>{
+      stage.style.setProperty('--size', values[i]/values[0]*100+'%');
+      stage.querySelector('strong')!.textContent=String(values[i]);
+    });
+    const [received, reviewed, resolved] = values;
+    demo.querySelector('p')!.textContent = Math.round(100*resolved/received)+'% resolved. '+(received-reviewed)+' awaiting review, '+(reviewed-resolved)+' awaiting resolution.';
+  }
+  views.forEach((button,i)=>button.onclick=()=>{
+    views.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    demo.classList.toggle('flow',i===1);
+  });
+  channel.onchange=draw;
+  draw();
+</script>
+<style>
+  figure{margin:0;background:#102f3c;color:#fff1d8;padding:clamp(16px,4vw,52px);font:16px/1.5 Manrope,sans-serif}
+  figcaption{color:#a9dace;font:13px monospace}
+  h4{font:normal clamp(26px,4vw,50px)/1.1 Georgia,serif;margin:16px 0 28px}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  button,select{font:14px system-ui;color:inherit;background:#102f3c;border:1px solid #72928f;padding:10px;cursor:pointer;min-height:44px}
+  button[aria-pressed=true]{color:#102f3c;background:#fff1d8}
+  .chart{display:grid;gap:18px;margin:36px 0}
+  .stage{display:grid;align-items:center;grid-template-columns:5em 1fr 3ch;gap:12px}
+  i{height:32px;width:var(--size);background:#9bd5c7}
+  .stage:last-child i{background:#ffb483}
+  strong{text-align:right}
+  .flow .chart{grid-template-columns:repeat(3,1fr);gap:38px}
+  .flow .stage{position:relative;display:flex;flex-direction:column;padding:24px 0;border:1px solid #9bd5c7}
+  .flow strong{font:36px Georgia;color:#ffb483}
+  .flow i{display:none}
+  .flow .stage+.stage:before{content:'→';position:absolute;right:100%;width:38px;top:40%;text-align:center}
+  p{font:inherit;color:inherit;margin:0}
+  @media(max-width:620px){figure{font-size:14px}.flow .chart{grid-template-columns:1fr;gap:26px}.flow .stage{flex-direction:row;justify-content:space-between;padding:6px 16px}.flow .stage+.stage:before{content:'↓';top:-25px;right:calc(50% - 19px)}}
+</style>

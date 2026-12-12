@@ -1,19 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
   <rect width="900" height="600" fill="#102f3c"/>
-  <g fill="#fff1d8">
-    <text x="50" y="88" font-family="monospace" font-size="26" letter-spacing="6">DSH DESKTOP / TOOLKIT</text>
-    <text x="44" y="221" font-family="Georgia,serif" font-weight="bold" font-size="100" letter-spacing="-5">DSH Extensions</text>
-    <path d="M50 260H850" stroke="#fff1d8" stroke-width="3"/>
-    <g font-family="monospace" font-size="23" text-anchor="middle">
-      <text x="170" y="539">DASHBOARDS</text><text x="450" y="539">DIAGRAMS</text><text x="730" y="539">WHITEBOARD</text>
-    </g>
+  <g fill="#fff1d8" font-family="Arial,sans-serif" font-size="30">
+    <text x="55" y="78" font-family="monospace" font-size="24" letter-spacing="3" fill="#a9dace">DSH EXTENSIONS / SAMPLE DATA</text>
+    <text x="52" y="173" font-family="Georgia,serif" font-size="67">Request dashboard</text>
+    <path d="M55 213H845" stroke="#72928f" stroke-width="2"/>
+    <text x="55" y="294">Received</text><text x="55" y="374">Reviewed</text><text x="55" y="454">Resolved</text>
+    <path fill="#9bd5c7" d="M230 259h500v43H230zM230 339h400v43H230z"/>
+    <path fill="#ffb483" d="M230 419h300v43H230z"/>
+    <g text-anchor="end"><text x="845" y="294">120</text><text x="845" y="374">96</text><text x="845" y="454">72</text></g>
+    <text x="55" y="548" fill="#ffb483">Try the interactive example ↗</text>
   </g>
-  <path fill="#97d1c4" d="M78 461v-72h36v72zm50 0V320h36v141zm50 0V364h36v97zm50 0V342h36v119z"/>
-  <g stroke="#ffbb83" stroke-width="8" fill="none">
-    <path d="M450 352v36m-68 41v-41h136v41"/>
-    <rect x="401" y="311" width="98" height="41" rx="8"/><circle cx="382" cy="450" r="21"/><circle cx="518" cy="450" r="21"/>
-  </g>
-  <path fill="#fff1d8" d="M638 316h186v145H638z"/>
-  <path stroke="#102f3c" fill="none" stroke-width="7" stroke-linecap="round" d="M663 410q61-111 45-38t56-8"/>
-  <path fill="#e76a48" d="M757 390l69 30-31 6-10 29z"/>
 </svg>

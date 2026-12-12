@@ -7,7 +7,7 @@ import { projectPapers as papers } from '../data/project-papers';
   <div class="collection-handle"><button class="collection-grip" type="button" aria-label="Return to the workbench" title="Click or drag down to return"><span aria-hidden="true"></span></button></div>
   <header class="collection-heading"><div class="collection-meta"><span>Selected projects</span><span>Collection / {String(papers.length).padStart(2,'0')}</span></div><h2 id="collection-title">Works.</h2><p>A collection of questions explored through data, and tools built to make everyday work easier.</p></header>
   <div class="collection-projects">{papers.map((paper,i)=><article class="collection-project">
-   <button class="collection-preview" data-collection-paper={i} aria-label={`Enlarge preview: ${paper.title}`}><img src={paper.image} alt={paper.alt} width="900" height="580" loading="lazy" decoding="async"/></button>
+   <button class="collection-preview" data-collection-paper={i} aria-label={`Open preview: ${paper.title}`}><img src={paper.image} alt={paper.alt} width="900" height="580" loading="lazy" decoding="async"/></button>
    <div class="collection-caption"><div class="collection-project-meta"><span>Project {String(i+1).padStart(2,'0')}</span><div class="collection-tags">{paper.tools.split(' · ').map(tool=><span>{tool}</span>)}</div></div><div class="collection-description"><h3><a href={paper.url}>{paper.title}</a></h3><div><p>{paper.summary}</p><a class="collection-read" href={paper.url}>Explore the project <span aria-hidden="true">↗</span></a></div></div></div>
   </article>)}</div>
   <a class="collection-index" href="/projects/">Open the full project index ↗</a>
