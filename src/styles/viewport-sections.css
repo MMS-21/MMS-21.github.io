@@ -1,6 +1,7 @@
 html:has(.scroll-artwork){scroll-padding-top:0}
 body:has(.scroll-artwork) main.flush-top{padding-top:0;padding-bottom:0}
-body:has(.scroll-artwork) :is(#pre-hero,#hero-story,#about,#connect){height:100svh!important;min-height:100svh!important;max-height:100svh;box-sizing:border-box;scroll-margin-top:0!important;position:relative}
+body:has(.scroll-artwork) :is(#pre-hero,#hero-story,#connect){height:100svh!important;min-height:100svh!important;max-height:100svh;box-sizing:border-box;scroll-margin-top:0!important;position:relative}
+@media(min-width:701px){body:has(.scroll-artwork) #about{height:100svh!important;min-height:100svh!important;max-height:100svh;box-sizing:border-box;scroll-margin-top:0!important;position:relative}}
 body:has(.scroll-artwork) #hero-story{padding:100px 120px 70px!important;align-items:center}
 body:has(.scroll-artwork) #hero-story .hero-introduction{top:0;max-width:900px}
 body:has(.scroll-artwork) #hero-story h1{font-size:clamp(68px,8vw,116px)}
