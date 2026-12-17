@@ -1,5 +1,24 @@
+<div id="cairo-corners" aria-hidden="true">
+  <img src="/cairo-gate.webp" width="960" height="1285" alt="" />
+  <img src="/cairo-mosque.webp" width="960" height="1050" alt="" />
+</div>
 <canvas id="paper-ink-ripples" aria-hidden="true"></canvas>
 <style>
+ #cairo-corners {
+   position: fixed;
+   inset: 0;
+   pointer-events: none;
+   z-index: -1;
+   opacity: 0.05;
+   mix-blend-mode: multiply;
+ }
+ #cairo-corners img { position: absolute; height: auto; }
+ #cairo-corners img:first-child { top: 0; right: 0; width: min(28vw, 44vh); }
+ #cairo-corners img:last-child { bottom: 0; left: 0; width: min(32vw, 54vh); }
+ @media (max-aspect-ratio: 1/1) {
+   #cairo-corners img:first-child { width: min(56vw, 29vh); }
+   #cairo-corners img:last-child { width: min(68vw, 37vh); }
+ }
  #paper-ink-ripples { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:-1; mix-blend-mode:multiply; }
  @media(prefers-reduced-motion:reduce){#paper-ink-ripples{display:none}}
 </style>

@@ -1,7 +1,28 @@
 (() => {
   const canvas = document.getElementById("paper-ink-ripples");
   if (!canvas) return;
-  const stage = document.documentElement;
+  const corners = document.getElementById("cairo-corners");
+  const landmarks = Array.from(corners.querySelectorAll("img"));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const work = document.getElementById("featured-work");
+  const about = document.getElementById("about");
+  const contact = document.getElementById("connect");
+  let visibility = 1;
+  let shift = 0;
+
+  function updateCorners() {
+    const progress = (section) =>
+      Math.max(0, Math.min(1, 1 - section.getBoundingClientRect().top / innerHeight));
+    visibility = (1 - progress(work) + progress(about)) * (1 - progress(contact));
+    shift = reduced.matches ? 0 : -Math.min(24, scrollY * 0.025);
+    corners.style.opacity = String(0.05 * visibility);
+    corners.style.transform = `translateY(${shift}px)`;
+  }
+  updateCorners();
+  window.addEventListener("scroll", updateCorners, { passive: true });
+  window.addEventListener("resize", updateCorners);
+  window.addEventListener("load", updateCorners);
+  reduced.addEventListener("change", updateCorners);
   const gl = canvas.getContext("webgl", {
     premultipliedAlpha: true,
     antialias: false,
@@ -11,7 +32,110 @@
   const VERTEX =
       "\nattribute vec2 position;\nvoid main() {\n  gl_Position = vec4(position, 0.0, 1.0);\n}\n",
     FRAGMENT =
-      "\nprecision highp float;\nuniform sampler2D atlas;\nuniform vec2 size;\nuniform vec2 cell;\nuniform float dpr;\nuniform float count;\nuniform float time;\nuniform float rest;\nuniform float haze;\nuniform float hoverInk;\nuniform float activity;\nuniform vec2 drift;\nuniform vec3 color;\nuniform vec3 accent;\nuniform vec4 waves[24];\nuniform vec4 trail[12];\n\nfloat hash(vec2 p) {\n  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);\n}\n\nfloat smoothNoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(\n    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),\n    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),\n    u.y\n  );\n}\n\nfloat clouds(vec2 p) {\n  float v = 0.0;\n  float a = 0.55;\n  for (int i = 0; i < 4; i++) {\n    v += a * smoothNoise(p);\n    p = p * 2.02 + vec2(17.1, 9.4);\n    a *= 0.5;\n  }\n  return v;\n}\n\nfloat outline(float kind, float angle, float phase) {\n  if (kind < 0.5) return 1.0;\n  if (kind < 1.5) {\n    float s = sin(angle);\n    float c = cos(angle);\n    return (2.0 - 2.0 * s + s * sqrt(abs(c)) / (s + 1.4)) * 0.42;\n  }\n  return 1.0 + 0.14 * sin(3.0 * angle + phase) + 0.08 * sin(5.0 * angle - phase * 1.3);\n}\n\nvoid main() {\n  vec2 pixel = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);\n  vec2 index = floor(pixel / cell);\n  vec2 point = pixel / dpr;\n\n  float ring = 0.0;\n  for (int i = 0; i < 12; i++) {\n    vec4 a = waves[i * 2];\n    vec4 b = waves[i * 2 + 1];\n    if (a.w <= 0.0) continue;\n    vec2 v = point - a.xy;\n    float angle = atan(-v.y, v.x);\n    float shape = mix(1.0, outline(b.x, angle, b.z), b.y);\n    shape *= 1.0 + 0.07 * sin(3.0 * angle + b.z + b.w) + 0.05 * sin(5.0 * angle - b.z * 1.7 - b.w * 1.3) + 0.03 * sin(9.0 * angle + b.w * 2.1);\n    float d = length(v) - a.z * shape;\n    float k = d > 0.0 ? d / 10.0 : d / 30.0;\n    ring = max(ring, exp(-k * k) * a.w);\n  }\n\n  float hover = 0.0;\n  for (int i = 0; i < 12; i++) {\n    vec4 t = trail[i];\n    if (t.w <= 0.0) continue;\n    vec2 v = point - t.xy;\n    hover += t.w * exp(-dot(v, v) / (2.0 * t.z * t.z));\n  }\n  hover = min(hover, 1.0);\n\n  mat2 turn = mat2(0.82, 0.57, -0.57, 0.82);\n  vec2 q = turn * (point - drift);\n  float blob = smoothNoise(vec2(q.x / 140.0, q.y / 80.0) + vec2(time * 0.04, 0.0)) * 0.62\n    + smoothNoise(vec2(q.x / 62.0, q.y / 36.0) + vec2(3.7, time * 0.06)) * 0.38;\n  float grain = smoothNoise(vec2(q.x / 30.0, q.y / 14.0) + vec2(time * 0.2, 7.3));\n  float cloud = blob * (0.82 + 0.24 * grain);\n  float mask = pow(smoothstep(0.47 - 0.2 * activity, 0.84, cloud), 2.6);\n\n  float seed = hash(index);\n  float epoch = floor(time * 0.08 * (0.4 + seed) + seed * 97.0);\n  float character = floor(hash(index + epoch * 0.137) * count);\n  vec2 local = fract(pixel / cell);\n  float ink = 1.0;\n\n  float grey = ink * clamp(rest + haze * mask * (1.0 + 0.3 * activity) + hoverInk * hover * (0.6 + 0.4 * mask), 0.0, 1.0);\n  float blue = ink * ring * 0.07;\n  float alpha = grey + blue - grey * blue;\n  vec3 tint = color * grey * (1.0 - blue) + accent * blue;\n  gl_FragColor = vec4(tint, alpha);\n}\n";
+      `
+precision highp float;
+uniform sampler2D atlas;
+uniform vec2 size;
+uniform float landmarkVisibility;
+uniform float dpr;
+uniform float offsetY;
+uniform float time;
+uniform float rest;
+uniform float haze;
+uniform float hoverInk;
+uniform float activity;
+uniform vec2 drift;
+uniform vec3 color;
+uniform vec3 accent;
+uniform vec4 waves[24];
+uniform vec4 trail[12];
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float smoothNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float clouds(vec2 p) {
+  float v = 0.0;
+  float a = 0.55;
+  for (int i = 0; i < 4; i++) {
+    v += a * smoothNoise(p);
+    p = p * 2.02 + vec2(17.1, 9.4);
+    a *= 0.5;
+  }
+  return v;
+}
+
+float outline(float kind, float angle, float phase) {
+  if (kind < 0.5) return 1.0;
+  if (kind < 1.5) {
+    float s = sin(angle);
+    float c = cos(angle);
+    return (2.0 - 2.0 * s + s * sqrt(abs(c)) / (s + 1.4)) * 0.42;
+  }
+  return 1.0 + 0.14 * sin(3.0 * angle + phase) + 0.08 * sin(5.0 * angle - phase * 1.3);
+}
+
+void main() {
+  vec2 pixel = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+
+  vec2 point = pixel / dpr;
+
+  float ring = 0.0;
+  for (int i = 0; i < 12; i++) {
+    vec4 a = waves[i * 2];
+    vec4 b = waves[i * 2 + 1];
+    if (a.w <= 0.0) continue;
+    vec2 v = point - a.xy;
+    float angle = atan(-v.y, v.x);
+    float shape = mix(1.0, outline(b.x, angle, b.z), b.y);
+    shape *= 1.0 + 0.07 * sin(3.0 * angle + b.z + b.w) + 0.05 * sin(5.0 * angle - b.z * 1.7 - b.w * 1.3) + 0.03 * sin(9.0 * angle + b.w * 2.1);
+    float d = length(v) - a.z * shape;
+    float k = d > 0.0 ? d / 10.0 : d / 30.0;
+    ring = max(ring, exp(-k * k) * a.w);
+  }
+
+  float hover = 0.0;
+  for (int i = 0; i < 12; i++) {
+    vec4 t = trail[i];
+    if (t.w <= 0.0) continue;
+    vec2 v = point - t.xy;
+    hover += t.w * exp(-dot(v, v) / (2.0 * t.z * t.z));
+  }
+  hover = min(hover, 1.0);
+
+  mat2 turn = mat2(0.82, 0.57, -0.57, 0.82);
+  vec2 q = turn * (point - drift);
+  float blob = smoothNoise(vec2(q.x / 140.0, q.y / 80.0) + vec2(time * 0.04, 0.0)) * 0.62
+    + smoothNoise(vec2(q.x / 62.0, q.y / 36.0) + vec2(3.7, time * 0.06)) * 0.38;
+  float grain = smoothNoise(vec2(q.x / 30.0, q.y / 14.0) + vec2(time * 0.2, 7.3));
+  float cloud = blob * (0.82 + 0.24 * grain);
+  float mask = pow(smoothstep(0.47 - 0.2 * activity, 0.84, cloud), 2.6);
+
+  float grey = clamp(rest + haze * mask * (1.0 + 0.3 * activity) + hoverInk * hover * (0.6 + 0.4 * mask), 0.0, 1.0);
+  float blue = ring * 0.07;
+  float alpha = grey + blue - grey * blue;
+  vec3 tint = color * grey * (1.0 - blue) + accent * blue;
+
+  vec2 uv = pixel / size - vec2(0.0, offsetY);
+  vec4 artwork = texture2D(atlas, uv);
+  float reveal = max(0.55 * min(1.0, hover * 2.6), 0.70 * ring);
+  float strength = artwork.a * landmarkVisibility * reveal;
+  if (uv.y < 0.0 || uv.y > 1.0) strength = 0.0;
+  gl_FragColor = vec4(tint + artwork.rgb * strength * (1.0 - alpha),
+                      alpha + strength * (1.0 - alpha));
+}
+`;
   const compile = (type, source) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
@@ -47,9 +171,9 @@
   for (const name of [
     "atlas",
     "size",
-    "cell",
+    "landmarkVisibility",
     "dpr",
-    "count",
+    "offsetY",
     "time",
     "rest",
     "haze",
@@ -62,37 +186,34 @@
     "trail",
   ])
     u[name] = gl.getUniformLocation(program, name);
-  const chars = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
   let dpr = 1,
-    cell = [7, 13],
     waves = [],
     trail = [],
     energy = 0,
     energyAt = 0,
     clock = 0,
     last = 0;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function uploadLandmarks() {
+    const layer = document.createElement("canvas");
+    const scale = Math.min(1, 2048 / Math.max(innerWidth, innerHeight));
+    layer.width = Math.round(innerWidth * scale);
+    layer.height = Math.round(innerHeight * scale);
+    const brush = layer.getContext("2d");
+    brush.scale(scale, scale);
+    for (const image of landmarks) {
+      if (image.complete && image.naturalWidth) {
+        brush.drawImage(image, image.offsetLeft, image.offsetTop, image.offsetWidth, image.offsetHeight);
+      }
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, layer);
+  }
+  for (const image of landmarks) image.addEventListener("load", uploadLandmarks);
   function resize() {
     const r = { width: innerWidth, height: innerHeight };
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(r.width * dpr);
     canvas.height = Math.round(r.height * dpr);
-    const font = 13 * dpr + "px Tahoma,Arial,sans-serif";
-    const a = document.createElement("canvas");
-    let c = a.getContext("2d");
-    c.font = font;
-    cell = [Math.ceil(15 * dpr), Math.ceil(19 * dpr)];
-    a.width = cell[0] * chars.length;
-    a.height = cell[1];
-    c = a.getContext("2d");
-    c.font = font;
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillStyle = "#fff";
-    [...chars].forEach((ch, i) =>
-      c.fillText(ch, (i + 0.5) * cell[0], cell[1] / 2),
-    );
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, a);
+    uploadLandmarks();
     render();
   }
   function spawn(x, y) {
@@ -139,9 +260,9 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1i(u.atlas, 0);
     gl.uniform2f(u.size, canvas.width, canvas.height);
-    gl.uniform2f(u.cell, ...cell);
+    gl.uniform1f(u.landmarkVisibility, visibility);
     gl.uniform1f(u.dpr, dpr);
-    gl.uniform1f(u.count, chars.length);
+    gl.uniform1f(u.offsetY, shift / innerHeight);
     gl.uniform1f(u.time, clock);
     gl.uniform1f(u.rest, 0);
     gl.uniform1f(u.haze, 0.025);
